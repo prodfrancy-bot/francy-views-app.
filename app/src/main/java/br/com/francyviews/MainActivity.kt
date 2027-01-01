@@ -1,9 +1,11 @@
- package br.com.francyviews
+
+package br.com.francyviews
 
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.ViewGroup
+import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
@@ -26,34 +28,57 @@ class MainActivity : Activity() {
         title.text = "FRANCY VIEWS"
         title.textSize = 25f
         title.setTextColor(Color.rgb(56, 189, 248))
+        title.setPadding(0, 8, 0, 12)
         layout.addView(title)
 
         address = EditText(this)
-        address.hint = "Cole o link do Instagram"
+        address.hint = "Cole o link do seu Reel"
         address.setTextColor(Color.WHITE)
+        address.setHintTextColor(Color.LTGRAY)
+        address.setSingleLine(true)
+        address.setPadding(12, 12, 12, 12)
         layout.addView(address)
 
         val open = Button(this)
-        open.text = "ABRIR"
+        open.text = "CARREGAR VÍDEO"
         layout.addView(open)
 
         browser = WebView(this)
+
         browser.settings.javaScriptEnabled = true
         browser.settings.domStorageEnabled = true
+        browser.settings.mediaPlaybackRequiresUserGesture = false
+        browser.settings.loadWithOverviewMode = true
+        browser.settings.useWideViewPort = true
+
         browser.webViewClient = WebViewClient()
         browser.webChromeClient = WebChromeClient()
 
-        layout.addView(browser, LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
-        ))
+        layout.addView(
+            browser,
+            LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+                1f
+            )
+        )
 
         open.setOnClickListener {
-            var link = address.text.toString().trim()
-            if (link.startsWith("https://www.instagram.com/") ||
-                link.startsWith("https://instagram.com/")) {
+            val link = address.text.toString().trim()
+
+            if (
+                link.startsWith("https://www.instagram.com/reel/") ||
+                link.startsWith("https://instagram.com/reel/") ||
+                link.startsWith("https://www.instagram.com/p/") ||
+                link.startsWith("https://instagram.com/p/")
+            ) {
                 browser.loadUrl(link)
             } else {
-                Toast.makeText(this, "Insira um link válido do Instagram", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Cole um link válido de um Reel do Instagram",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
 
